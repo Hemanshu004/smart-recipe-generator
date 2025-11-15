@@ -1,0 +1,644 @@
+/* style.css — polished theme for Smart Recipe Generator (updated visuals) */
+
+/* ----------------------------------------------------------
+   Theme variables
+   ---------------------------------------------------------- */
+:root{
+  --accent: #d6362a;         /* red brand color */
+  --accent-2: #ff6b61;
+  --accent-dark: #bf2d24;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --page-bg: #fff6f6;
+  --radius: 14px;
+  --shadow: 0 10px 40px rgba(12,20,30,0.06);
+  --glass: rgba(255,255,255,0.88);
+  --dark-accent: #071428;
+  --orange: #ff7b2e;
+}
+
+/* ----------------------------------------------------------
+   Reset / base
+   ---------------------------------------------------------- */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  color:var(--dark-accent);
+  background: linear-gradient(180deg,#f9f8f9 0%, #fbf9f9 65%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  -webkit-tap-highlight-color: transparent;
+  min-width:320px;
+}
+
+/* ----------------------------------------------------------
+   Header (darker / premium)
+   ---------------------------------------------------------- */
+.header{
+  background: linear-gradient(90deg, #8f1e1b, var(--accent));
+  color:#fff;
+  padding:42px 20px;
+  text-align:center;
+  box-shadow: 0 12px 36px rgba(11,18,32,0.12);
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(800px 200px at 10% 10%, rgba(255,255,255,0.03), transparent 20%),
+              radial-gradient(600px 180px at 90% 60%, rgba(0,0,0,0.04), transparent 30%);
+  pointer-events:none;
+}
+.header h1{font-size:2.6rem;margin:0 0 6px 0;font-weight:900;letter-spacing:0.2px}
+.header p{margin:0;color:rgba(255,255,255,0.95);max-width:1000px;margin-left:auto;margin-right:auto;font-size:1rem;opacity:0.95}
+
+/* subtle top border to separate header and content */
+.header { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+/* ----------------------------------------------------------
+   Layout grid
+   ---------------------------------------------------------- */
+.container{
+  max-width:1200px;
+  margin:28px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:420px 1fr;
+  gap:28px;
+  align-items:start;
+  min-height: calc(100vh - 200px);
+}
+
+/* Left column (controls) */
+.left{
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  min-height:480px;
+  border-left:6px solid rgba(214,54,42,0.06);
+  position:relative;
+}
+.left h2{font-size:1.125rem;margin:0 0 12px 0; font-weight:800}
+.left h3{margin:14px 0 8px 0;font-size:1rem;font-weight:700}
+
+/* Scanner block */
+.left .scanner{
+  background: #fff;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(230,230,232,0.9);
+  box-shadow: 0 6px 20px rgba(214,54,42,0.03);
+}
+.scanner input[type="file"]{display:inline-block;margin-bottom:6px}
+.preview{
+  margin-top:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fafafa;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #f1f1f1;
+}
+.preview img{max-width:100%;border-radius:8px;display:block; filter:brightness(.96) contrast(1.02) }
+
+/* Manual input */
+.manual input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #eee;
+  background:#fff;
+  outline:none;
+  font-size:0.95rem;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,0.01);
+}
+
+/* Buttons */
+.button-primary{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:9px 14px;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow: 0 8px 20px rgba(214,54,42,0.08);
+}
+.small{
+  background:#fff;
+  border:1px solid #eee;
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+/* Pantry search + clear (target clear specifically) */
+.pantry-search{
+  margin:8px 0 12px 0;
+  display:flex;gap:8px;align-items:center;
+}
+.pantry-search input{
+  flex:1;padding:8px;border-radius:8px;border:1px solid #eee;background:#fff;
+}
+/* make only the Clear button inside pantry-search orange */
+.pantry-search .small {
+  background: var(--orange);
+  color: white;
+  border: none;
+  box-shadow: 0 6px 16px rgba(255,123,46,0.12);
+}
+
+/* pantry list */
+.pantry-list{
+  max-height:180px;
+  overflow:auto;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #f1e9e9;
+  background:#fff;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+}
+.pantry-item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+.pantry-item.checked{background:rgba(214,54,42,0.04);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+
+/* Controls row */
+.controls-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.controls-row label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.controls-row select, .controls-row input[type=number]{
+  padding:8px;border-radius:8px;border:1px solid #eee;
+}
+
+/* Suggestions */
+.suggestions{margin-top:16px;font-size:0.95rem}
+.suggestion-card{
+  background:#fff;border-radius:10px;padding:10px;border:1px solid #f3eaea;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+}
+.suggestion-card .meta{color:var(--muted);font-size:13px}
+.suggestions .list{max-height:260px;overflow:auto;padding-right:8px}
+
+/* debug area hidden by default (if you still have it, hide) */
+.debug-panel { display:none !important; }
+
+/* ----------------------------------------------------------
+   Right column (recipes)
+   ---------------------------------------------------------- */
+.right{
+  padding:18px;
+  background: transparent;
+  border-radius: 12px;
+  max-height: none;
+  overflow: visible;
+}
+.right h2{margin-top:0;margin-bottom:8px;font-weight:800}
+
+/* panel wrapper for matches & favorites */
+.right .panel {
+  background: linear-gradient(180deg,#ffffff,#fbfbfd);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(12,20,30,0.04);
+  border: 1px solid rgba(12,20,30,0.04);
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+/* grid of recipe cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:18px;
+  align-items:start;
+  padding-bottom:28px;
+}
+
+/* favorites grid variant */
+.favorites-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+  gap:18px;
+  max-height:340px;
+  overflow:auto;
+}
+
+/* empty state */
+.empty-state{
+  color:#475569;padding:18px;border-radius:10px;background:#fff;
+}
+
+/* ----------------------------------------------------------
+   Recipe card — remove large photo emphasis (less prominent)
+   ---------------------------------------------------------- */
+.card{
+  background-color: linear-gradient(deg,#161719,#1c1515);
+  border-radius:12px;padding:14px;border:1px solid rgba(12,20,30,0.07);
+  box-shadow:0 10px 26px rgba(12,20,30,0.04);
+  display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
+}
+
+/* thumbnail container: keep small subtle area but not dominant */
+.card > div:first-child {
+  width:100%;
+  height:110px;            /* reduce height to de-emphasize */
+  border-radius:8px;
+  overflow:hidden;
+  background:#fbfbfc;
+  display:block;
+  position:relative;
+}
+
+/* image tone: slightly darker, richer, soft rounded */
+.card > div:first-child img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter: brightness(.88) contrast(1.05) saturate(1.03);
+  transition: transform .22s ease, filter .22s ease;
+}
+
+/* hover effect */
+.card:hover > div:first-child img {
+  transform: scale(1.02);
+  filter: brightness(.86) contrast(1.07) saturate(1.05);
+}
+
+/* title / meta */
+.card h3{margin:0;font-size:1.05rem;color:#071428;font-weight:900}
+.meta{font-size:0.85rem;color:var(--muted)}
+
+/* badges */
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:#fff6f6;padding:6px 8px;border-radius:999px;font-size:0.78rem;color:var(--accent)}
+
+/* card actions layout */
+.card-actions{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px solid rgba(0,0,0,0.02)}
+.btn{
+  padding:8px 10px;border-radius:10px;border:none;cursor:pointer;font-weight:800;background:#0b1220;color:white;
+}
+.btn.secondary{background:#fff;border:1px solid #eee;color:#111827;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent);border:1px dashed rgba(15,23,42,0.06)}
+
+/* favorite visuals */
+.favorite-heart{
+  display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--dark-accent);color:#fff;font-weight:700;
+}
+.heart-ghost{
+  display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid #eee;color:var(--dark-accent);
+}
+
+/* small rating buttons circular */
+.btn.secondary{padding:8px 12px;border-radius:999px}
+
+/* subtle hover lift */
+.card:hover{ transform: translateY(-4px); transition: transform .18s ease; }
+
+/* pill for favorite at top-right */
+.card .fav-pill{
+  position:absolute;right:12px;top:12px;background:var(--dark-accent);color:#fff;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;
+  box-shadow:0 6px 16px rgba(11,18,32,0.08);
+}
+
+/* ensure the uploaded image tile above matched recipes looks crisp */
+.uploaded-thumb { width:120px; height:80px; border-radius:8px; overflow:hidden; box-shadow:0 8px 22px rgba(12,20,30,0.06); }
+
+/* ----------------------------------------------------------
+   Modal (recipe detail)
+   ---------------------------------------------------------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal{width:min(1000px,96%);max-height:88vh;overflow:auto;background:white;border-radius:14px;padding:18px;box-shadow:0 30px 80px rgba(2,6,23,0.6)}
+.modal .modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal .modal-body{margin-top:12px;display:grid;grid-template-columns:1fr 320px;gap:18px}
+.modal .modal-body aside{position:sticky;top:24px}
+
+/* print friendly */
+.recipe-pdf{font-family:Inter, Arial, sans-serif;color:#071428}
+.recipe-pdf h2{margin-top:0}
+
+/* ----------------------------------------------------------
+   Helpers and responsiveness
+   ---------------------------------------------------------- */
+/* make suggestions and favorites scroll independently */
+.suggestions .list, .favorites-grid, .pantry-list { scrollbar-gutter: stable; }
+
+/* responsive */
+@media (max-width: 980px){
+  .container{grid-template-columns:1fr;padding:12px}
+  .modal .modal-body{grid-template-columns:1fr}
+  .pantry-list{grid-template-columns:repeat(1,1fr); max-height:220px}
+  .left{padding:16px}
+  .right{max-height:none; overflow:visible; padding:12px}
+}
+
+/* small screens */
+@media (max-width:560px){
+  .controls-row label{ width:100%; }
+  .controls-row{ gap:8px; }
+  .controls-row input[type=number]{ flex:0 0 100%; max-width:100%; }
+  .left .scanner{ padding:10px; }
+}
+
+/* accessibility focus */
+input:focus, select:focus, button:focus { outline: 3px solid rgba(214,54,42,0.12); outline-offset:2px; }
+
+/* polish for scrollbars (optional) */
+.right > .grid::-webkit-scrollbar,
+.favorites-grid::-webkit-scrollbar,
+.suggestions .list::-webkit-scrollbar,
+.pantry-list::-webkit-scrollbar {
+  width: 10px;
+}
+.right > .grid::-webkit-scrollbar-thumb,
+.favorites-grid::-webkit-scrollbar-thumb,
+.suggestions .list::-webkit-scrollbar-thumb,
+.pantry-list::-webkit-scrollbar-thumb {
+  background: rgba(12,20,30,0.08);
+  border-radius: 8px;
+}
+/* ---------- Quick fixes: Clear button & Favorites sizing ---------- */
+
+/* 1) Make the pantry Clear button match the Match button color and style.
+   This targets only the Clear button inside the pantry-search container so other
+   .small buttons remain unchanged. */
+.pantry-search .small {
+  background: var(--accent);      /* same as .button-primary */
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(214,54,42,0.08);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* Accessibility: keep focus ring consistent */
+.pantry-search .small:focus {
+  outline: 3px solid rgba(214,54,42,0.14);
+  outline-offset: 2px;
+}
+
+/* 2) Fix Favorite pill that overlaps thumbnail:
+   Constrain size, prevent overflow, and keep it visible but not huge. */
+.card .fav-pill {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--dark-accent);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 6px 16px rgba(11,18,32,0.08);
+
+  /* size constraints */
+  max-width: 120px;              /* don't grow beyond this */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Add small transform so it does not push into thumbnail content */
+.card > div:first-child { 
+  position: relative; /* ensure pill sits relative to thumbnail */
+}
+
+/* 3) Make favorites panel/cards a tidy fixed height and ensure card sizes match */
+.favorites-frame {
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg,#ffffff,#fbfbfd);
+  box-shadow: 0 10px 30px rgba(12,20,30,0.04);
+  border: 1px solid rgba(12,20,30,0.04);
+}
+
+/* grid in favorites: make columns consistent so cards don't become huge */
+.favorites-frame > .favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  max-height: 360px;    /* keeps favorites box reasonable; scroll inside */
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* reduce thumbnail size in favorites so the card height is lower */
+.favorites-frame .card > div:first-child {
+  height: 92px;          /* slightly smaller than main cards so favorites list is compact */
+}
+
+/* ensure .card min-height consistent to avoid very tall cards */
+.card { min-height: 220px; }
+
+/* 4) Small polish: ensure the rating controls and actions stay visible
+   (in case they get pushed by long metadata) */
+.card .card-actions { z-index: 2; }
+.card .meta, .card p { word-break: break-word; }
+
+/* 5) If you want the Favorite button (the heart in card-actions) to be
+   visually same size across cards — constrain it too */
+.card .favorite-heart, .card .heart-ghost {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+/* ------------------------------
+   NEW ❤️ Favorite Button Styles
+   ------------------------------ */
+
+/* Heart button container */
+.card .fav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  font-size: 22px;
+}
+
+/* NOT favorite yet */
+.card .fav-btn.ghost {
+  background: #ffffff;
+  border: 2px solid #f1f1f1;
+  color: #999;
+}
+
+.card .fav-btn.ghost:hover {
+  border-color: #ff6b4a;
+  color: #ff6b4a;
+  box-shadow: 0 4px 12px rgba(255, 107, 74, 0.25);
+}
+
+/* FAVORITE ❤️ */
+.card .fav-btn.active {
+  background: linear-gradient(90deg, #ff6b4a, #ff4031);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(255, 90, 60, 0.35);
+}
+
+.card .fav-btn.active:hover {
+  transform: scale(1.1);
+}
+
+/* Favorite tag (the black ★ pill on top of image) */
+.fav-pill {
+  background: #0b1220;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+}
+/* RecipeCard — clean & professional */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 28px rgba(12,20,30,0.04);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.card-header { display:flex; flex-direction:column; gap:6px; }
+.card-title { margin:0; font-size:1.05rem; font-weight:800; color:#071428; }
+.card-meta-row { display:flex; gap:8px; align-items:center; font-size:0.88rem; color:#64748b; }
+.card-meta-row .time { margin-left:auto; color:#94a3b8; font-weight:600; }
+
+.card-lead { margin:0; color:#6b7280; font-size:0.95rem; min-height:40px; }
+
+.badges { display:flex; gap:8px; flex-wrap:wrap; }
+.badge {
+  background:#fff6f6;
+  color:#d6362a;
+  padding:6px 8px;
+  border-radius:999px;
+  font-size:0.78rem;
+  font-weight:700;
+}
+.badge.outline { background:transparent; border:1px solid #f1e9e9; color:#374151; font-weight:600; }
+
+/* Controls row */
+.card-controls { display:flex; gap:12px; align-items:center; }
+.servings { display:flex; gap:8px; align-items:center; }
+.servings input {
+  width:72px; padding:8px; border-radius:8px; border:1px solid #eee; font-weight:700;
+}
+.servings-label { color:#64748b; font-size:0.9rem; }
+
+/* Actions */
+.actions { display:flex; gap:8px; align-items:center; }
+.btn {
+  border: none;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn-outline { background:#fff; border:1px solid #eee; color:#111827; }
+.btn-ghost { background:transparent; border:1px dashed rgba(0,0,0,0.05); color:#d6362a; }
+
+/* Favorite button */
+.fav-btn {
+  display:inline-flex;
+  width:42px;
+  height:42px;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  font-size:18px;
+  transition:all .18s ease;
+  border: 1px solid #eee;
+  background: #fff;
+}
+.fav-btn.ghost { color:#111827; background:#fff; }
+.fav-btn.ghost:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,0.06); border-color:#ff6b61; color:#ff6b61; }
+.fav-btn.active { background: linear-gradient(90deg,#ff6b4a,#ff4031); color:#fff; border:none; box-shadow:0 8px 22px rgba(255,70,50,0.18); }
+
+/* rating row */
+.rating-row { display:flex; gap:12px; align-items:center; margin-top:6px; }
+.rate-label { color:#64748b; font-size:13px; }
+.rate-buttons { display:flex; gap:8px; }
+.btn-circle { width:36px; height:36px; border-radius:999px; border:1px solid #eee; background:#fff; font-weight:700; }
+
+/* Modal */
+.modal-backdrop { position:fixed; inset:0; background: rgba(2,6,23,0.45); display:flex; align-items:center; justify-content:center; z-index:50; }
+.modal { width:min(1000px,96%); max-height:88vh; overflow:auto; background:#fff; border-radius:12px; padding:18px; box-shadow:0 20px 60px rgba(2,6,23,0.45); }
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.modal-body { display:grid; grid-template-columns: 1fr 320px; gap:18px; }
+.modal-body aside { position:sticky; top:24px; background:#f8fafc; padding:12px; border-radius:8px; }
+
+/* small screens */
+@media (max-width:900px) {
+  .modal-body { grid-template-columns: 1fr; }
+  .card-controls { flex-direction:column; align-items:flex-start; }
+}
+/* -----------------------
+   Small tweaks requested
+   1) hide favorite pill when it appears inside the left column
+   2) make the matched-recipes panel scrollable
+   ----------------------- */
+
+/* 1) Hide the top-right "★ Favorite" pill when any card appears inside the left column
+   This keeps the pill visible in the normal recipe cards on the right, but removes the
+   stray pill that was overlapping the upload area. */
+.left .fav-pill {
+  display: none !important;
+}
+
+/* 2) Make the Matches panel scroll vertically while keeping the header and page layout stable.
+   Adjust max-height if you want more/less visible area before scrolling. */
+.matches-frame {
+  max-height: calc(100vh - 260px); /* reduce if your header/footer heights differ */
+  overflow-y: auto;
+  padding-right: 10px;             /* leave room for scrollbar so content doesn't hide */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure the grid inside the matches-frame keeps the same layout while scrolling */
+.matches-frame > .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+/* Optional: make the scrollbar look subtle to match the theme */
+.matches-frame::-webkit-scrollbar {
+  width: 10px;
+}
+.matches-frame::-webkit-scrollbar-thumb {
+  background: rgba(12,20,30,0.06);
+  border-radius: 8px;
+}

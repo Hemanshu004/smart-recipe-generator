@@ -1,0 +1,323 @@
+[
+  {
+    "id": "r1",
+    "title": "Tomato Soup",
+    "cuisine": "Global",
+    "difficulty": "easy",
+    "cook_time_min": 20,
+    "image": "",
+    "ingredients": [
+      { "name": "tomato", "qty": 4, "unit": "pcs" },
+      { "name": "onion", "qty": 1, "unit": "pcs" },
+      { "name": "salt", "qty": 1, "unit": "tsp" }
+    ],
+    "steps": ["Chop tomatoes and onions.", "Cook with water & spices.", "Blend and serve warm."],
+    "calories": 180,
+    "protein_g": 3,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r2",
+    "title": "Fish Curry",
+    "cuisine": "Indian",
+    "difficulty": "medium",
+    "cook_time_min": 30,
+    "image": "",
+    "ingredients": [
+      { "name": "fish", "qty": 300, "unit": "g" },
+      { "name": "tomato", "qty": 2, "unit": "pcs" }
+    ],
+    "steps": ["Marinate fish.", "Cook masala base.", "Add fish & simmer."],
+    "calories": 420,
+    "protein_g": 30,
+    "diet": ["gluten-free","pescatarian"]
+  },
+  {
+    "id": "r3",
+    "title": "Paneer Butter Masala",
+    "cuisine": "Indian",
+    "difficulty": "medium",
+    "cook_time_min": 25,
+    "image": "",
+    "ingredients": [
+      { "name": "paneer", "qty": 150, "unit": "g" },
+      { "name": "tomato", "qty": 3, "unit": "pcs" }
+    ],
+    "steps": ["Prepare tomato gravy.", "Add butter & spices.", "Simmer paneer cubes."],
+    "calories": 680,
+    "protein_g": 18,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r4",
+    "title": "Grilled Chicken Salad",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "cook_time_min": 20,
+    "image": "",
+    "ingredients": [
+      { "name": "chicken", "qty": 200, "unit": "g" },
+      { "name": "lettuce", "qty": 1, "unit": "cup" }
+    ],
+    "steps": ["Grill chicken.", "Mix with greens.", "Serve fresh."],
+    "calories": 350,
+    "protein_g": 25,
+    "diet": []
+  },
+  {
+    "id": "r5",
+    "title": "Omelette with Veggies",
+    "cuisine": "Universal",
+    "difficulty": "easy",
+    "cook_time_min": 10,
+    "image": "",
+    "ingredients": [
+      { "name": "egg", "qty": 2, "unit": "pcs" },
+      { "name": "onion", "qty": 1, "unit": "pcs" }
+    ],
+    "steps": ["Whisk eggs.", "Add veggies.", "Cook lightly."],
+    "calories": 250,
+    "protein_g": 12,
+    "diet": []
+  },
+  {
+    "id": "r6",
+    "title": "Tomato Pasta",
+    "cuisine": "Italian",
+    "difficulty": "easy",
+    "cook_time_min": 20,
+    "image": "",
+    "ingredients": [
+      { "name": "pasta", "qty": 200, "unit": "g" },
+      { "name": "tomato", "qty": 2, "unit": "pcs" }
+    ],
+    "steps": ["Boil pasta.", "Cook tomato sauce.", "Mix & serve."],
+    "calories": 450,
+    "protein_g": 10,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r7",
+    "title": "Egg Fried Rice",
+    "cuisine": "Chinese",
+    "difficulty": "easy",
+    "cook_time_min": 25,
+    "image": "",
+    "ingredients": [
+      { "name": "rice", "qty": 1, "unit": "cup" },
+      { "name": "egg", "qty": 2, "unit": "pcs" }
+    ],
+    "steps": ["Cook egg.", "Add rice & stir fry.", "Serve hot."],
+    "calories": 380,
+    "protein_g": 14,
+    "diet": []
+  },
+  {
+    "id": "r8",
+    "title": "Masala Dosa",
+    "cuisine": "South Indian",
+    "difficulty": "medium",
+    "cook_time_min": 35,
+    "image": "",
+    "ingredients": [
+      { "name": "rice batter", "qty": 200, "unit": "g" },
+      { "name": "potato", "qty": 2, "unit": "pcs" }
+    ],
+    "steps": ["Prepare dosa batter.", "Make potato masala.", "Cook dosa and stuff."],
+    "calories": 320,
+    "protein_g": 8,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r9",
+    "title": "Beef Stir Fry",
+    "cuisine": "Asian",
+    "difficulty": "medium",
+    "cook_time_min": 25,
+    "image": "",
+    "ingredients": [
+      { "name": "beef", "qty": 250, "unit": "g" },
+      { "name": "soy sauce", "qty": 2, "unit": "tbsp" }
+    ],
+    "steps": ["Slice beef thin.", "Stir fry with veg and sauce.", "Serve hot."],
+    "calories": 480,
+    "protein_g": 32,
+    "diet": []
+  },
+  {
+    "id": "r10",
+    "title": "Chana Masala",
+    "cuisine": "Indian",
+    "difficulty": "easy",
+    "cook_time_min": 30,
+    "image": "",
+    "ingredients": [
+      { "name": "chickpeas", "qty": 250, "unit": "g" },
+      { "name": "tomato", "qty": 2, "unit": "pcs" }
+    ],
+    "steps": ["Soak & boil chickpeas.", "Cook masala and combine.", "Simmer."],
+    "calories": 380,
+    "protein_g": 14,
+    "diet": ["vegan"]
+  },
+  {
+    "id": "r11",
+    "title": "Avocado Toast",
+    "cuisine": "Modern",
+    "difficulty": "easy",
+    "cook_time_min": 8,
+    "image": "",
+    "ingredients": [
+      { "name": "bread", "qty": 2, "unit": "slices" },
+      { "name": "avocado", "qty": 1, "unit": "pcs" }
+    ],
+    "steps": ["Toast bread.", "Smash avocado on toast.", "Season & serve."],
+    "calories": 270,
+    "protein_g": 6,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r12",
+    "title": "Lentil Soup",
+    "cuisine": "Global",
+    "difficulty": "easy",
+    "cook_time_min": 25,
+    "image": "",
+    "ingredients": [
+      { "name": "lentils", "qty": 200, "unit": "g" },
+      { "name": "carrot", "qty": 1, "unit": "pcs" }
+    ],
+    "steps": ["Rinse lentils.", "Cook with veg & spices.", "Blend slightly."],
+    "calories": 220,
+    "protein_g": 12,
+    "diet": ["vegan"]
+  },
+  {
+    "id": "r13",
+    "title": "Shrimp Scampi",
+    "cuisine": "Italian",
+    "difficulty": "medium",
+    "cook_time_min": 20,
+    "image": "",
+    "ingredients": [
+      { "name": "shrimp", "qty": 250, "unit": "g" },
+      { "name": "garlic", "qty": 3, "unit": "cloves" }
+    ],
+    "steps": ["Sauté garlic in butter.", "Add shrimp & lemon.", "Serve with pasta."],
+    "calories": 360,
+    "protein_g": 28,
+    "diet": ["pescatarian"]
+  },
+  {
+    "id": "r14",
+    "title": "Greek Salad",
+    "cuisine": "Mediterranean",
+    "difficulty": "easy",
+    "cook_time_min": 10,
+    "image": "",
+    "ingredients": [
+      { "name": "cucumber", "qty": 1, "unit": "pcs" },
+      { "name": "feta", "qty": 80, "unit": "g" }
+    ],
+    "steps": ["Chop veg.", "Toss with olive oil & lemon.", "Top with feta."],
+    "calories": 210,
+    "protein_g": 6,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r15",
+    "title": "Pancakes",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "cook_time_min": 15,
+    "image": "",
+    "ingredients": [
+      { "name": "flour", "qty": 150, "unit": "g" },
+      { "name": "milk", "qty": 200, "unit": "ml" }
+    ],
+    "steps": ["Mix batter.", "Pour on hot pan.", "Flip & serve."],
+    "calories": 420,
+    "protein_g": 8,
+    "diet": []
+  },
+  {
+    "id": "r16",
+    "title": "Quinoa Bowl",
+    "cuisine": "Healthy",
+    "difficulty": "easy",
+    "cook_time_min": 20,
+    "image": "",
+    "ingredients": [
+      { "name": "quinoa", "qty": 150, "unit": "g" },
+      { "name": "spinach", "qty": 1, "unit": "cup" }
+    ],
+    "steps": ["Cook quinoa.", "Top with greens & dressing.", "Serve."],
+    "calories": 330,
+    "protein_g": 12,
+    "diet": ["vegan"]
+  },
+  {
+    "id": "r17",
+    "title": "Butter Garlic Prawns",
+    "cuisine": "Asian",
+    "difficulty": "medium",
+    "cook_time_min": 18,
+    "image": "",
+    "ingredients": [
+      { "name": "prawns", "qty": 250, "unit": "g" },
+      { "name": "butter", "qty": 30, "unit": "g" }
+    ],
+    "steps": ["Sear prawns.", "Add garlic butter sauce.", "Serve hot."],
+    "calories": 380,
+    "protein_g": 30,
+    "diet": ["pescatarian"]
+  },
+  {
+    "id": "r18",
+    "title": "Veg Biryani",
+    "cuisine": "Indian",
+    "difficulty": "hard",
+    "cook_time_min": 55,
+    "image": "",
+    "ingredients": [
+      { "name": "rice", "qty": 300, "unit": "g" },
+      { "name": "mixed veg", "qty": 200, "unit": "g" }
+    ],
+    "steps": ["Parboil rice.", "Prepare biryani masala & veg.", "Layer & steam."],
+    "calories": 600,
+    "protein_g": 12,
+    "diet": ["vegetarian"]
+  },
+  {
+    "id": "r19",
+    "title": "Chocolate Mousse",
+    "cuisine": "Dessert",
+    "difficulty": "easy",
+    "cook_time_min": 15,
+    "image": "",
+    "ingredients": [
+      { "name": "dark chocolate", "qty": 120, "unit": "g" },
+      { "name": "cream", "qty": 120, "unit": "ml" }
+    ],
+    "steps": ["Melt chocolate.", "Fold with whipped cream.", "Chill & serve."],
+    "calories": 420,
+    "protein_g": 6,
+    "diet": []
+  },
+  {
+    "id": "r20",
+    "title": "Mango Lassi",
+    "cuisine": "Indian",
+    "difficulty": "easy",
+    "cook_time_min": 5,
+    "image": "",
+    "ingredients": [
+      { "name": "mango", "qty": 1, "unit": "pcs" },
+      { "name": "yogurt", "qty": 200, "unit": "ml" }
+    ],
+    "steps": ["Blend mango & yogurt.", "Serve chilled."],
+    "calories": 180,
+    "protein_g": 5,
+    "diet": []
+  }
+]
