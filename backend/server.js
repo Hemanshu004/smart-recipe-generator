@@ -1,11 +1,16 @@
-// server.js
+// backend/server.js
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 
 const app = express();
-app.use(cors());
+
+// Use FRONTEND_URL env var for CORS (set this on Render to your frontend origin)
+// Fallback to localhost for local dev
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+
+app.use(cors({ origin: FRONTEND_URL, credentials: true }));
 app.use(express.json());
 
 // Paths to data files (must exist in the same folder as server.js)
@@ -49,6 +54,10 @@ function computeRatingForRecipe(id) {
   return { avgRating: Math.round(avg * 10) / 10, ratingCount: count };
 }
 
+/* -------------------------
+   API endpoints (unchanged)
+   ------------------------- */
+
 // Endpoint: GET /api/recipes
 app.get('/api/recipes', (req, res) => {
   // attach rating info to each recipe copy
@@ -78,12 +87,8 @@ app.post('/api/search', (req, res) => {
   function recipeMatches(r) {
     // filter by diet (if provided and not 'any')
     if (diet && diet !== 'any') {
-      // recipe.diet may be [] or array of strings
       const recipeDiet = (r.diet || []).map(d => String(d).toLowerCase());
-      // For "non-vegetarian" we will allow recipes that do not have 'vegetarian' or 'vegan' only;
-      // for simplicity: if recipeDiet empty assume non-veg allowed
       if (diet === 'non-vegetarian') {
-        // allow any recipe unless it explicitly lists vegetarian/vegan only
         if (recipeDiet.includes('vegetarian') || recipeDiet.includes('vegan')) {
           return false;
         }
@@ -122,16 +127,13 @@ app.post('/api/search', (req, res) => {
 // Endpoint: GET /api/ingredients
 app.get('/api/ingredients', (req, res) => {
   const ings = readJson(INGREDIENTS_FILE, []);
-  // quick sanity: return array
   if (!Array.isArray(ings)) return res.status(500).json([]);
   res.json(ings);
 });
 
 // Endpoint: GET /api/suggestions
-// optional query: ?diet=vegetarian
 app.get('/api/suggestions', (req, res) => {
   const qDiet = req.query.diet;
-  // Build list with rating and favorite info
   let list = (recipes || []).map(r => {
     const id = normalizeId(r.id);
     const { avgRating, ratingCount } = computeRatingForRecipe(id);
@@ -143,7 +145,6 @@ app.get('/api/suggestions', (req, res) => {
     list = list.filter(r => (r.diet || []).map(d => String(d).toLowerCase()).includes(dietLower));
   }
 
-  // Score: favorites first, then avgRating desc, then ratingCount desc
   list.sort((a, b) => {
     const aFav = favIds.includes(a.id) ? 1 : 0;
     const bFav = favIds.includes(b.id) ? 1 : 0;
@@ -156,8 +157,7 @@ app.get('/api/suggestions', (req, res) => {
   res.json(list);
 });
 
-// Endpoint: POST /api/favorite
-// body: { recipeId: 'r1' } toggles favorite
+// Endpoint: POST /api/favorite (toggle)
 app.post('/api/favorite', (req, res) => {
   const { recipeId } = req.body || {};
   if (!recipeId) return res.status(400).json({ error: 'Missing recipeId' });
@@ -167,11 +167,10 @@ app.post('/api/favorite', (req, res) => {
   } else {
     favIds.push(id);
   }
-  // return list of favorite IDs (and status)
   res.json({ success: true, favIds });
 });
 
-// Endpoint: GET /api/favorites — returns recipe objects that are favorited
+// Endpoint: GET /api/favorites
 app.get('/api/favorites', (req, res) => {
   const favorites = favIds.map(id => (recipes || []).find(r => normalizeId(r.id) === id)).filter(Boolean)
     .map(r => {
@@ -183,7 +182,6 @@ app.get('/api/favorites', (req, res) => {
 });
 
 // Endpoint: POST /api/rate
-// body: { recipeId: 'r1', rating: 4 }
 app.post('/api/rate', (req, res) => {
   const { recipeId, rating } = req.body || {};
   if (!recipeId || !rating) return res.status(400).json({ error: 'Missing recipeId or rating' });
@@ -198,14 +196,25 @@ app.post('/api/rate', (req, res) => {
   res.json({ success: true, avgRating, ratingCount });
 });
 
-// Optional: reload data from disk (debug route) — not required, but useful
+// Optional: reload data from disk (debug route)
 app.post('/api/reload', (req, res) => {
   recipes = readJson(RECIPES_FILE, []);
   res.json({ success: true, count: (recipes || []).length });
 });
 
-// Start server
+/* -------------------------
+   Health & misc endpoints
+   ------------------------- */
+
+// Health-check (recommended for Render)
+app.get('/health', (req, res) => {
+  res.json({ ok: true, env: process.env.NODE_ENV || 'development' });
+});
+
+/* -------------------------
+   Start server (Render-ready)
+   ------------------------- */
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server listening on port ${PORT} — FRONTEND_URL=${FRONTEND_URL}`);
 });
